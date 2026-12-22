@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
-  "name": "claude-marketplace",
+  "name": "aa-srp-hub-claude-marketplace",
   "version": "1.0.0",
   "description": "ai-agents-srp-hub의 Anthropic Claude Code 전용 플러그인 마켓플레이스입니다.",
   "owner": {
