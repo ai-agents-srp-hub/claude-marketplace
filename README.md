@@ -21,7 +21,7 @@ Claude Code 세션에서 아래 명령으로 마켓플레이스를 추가합니�
 ### 2. 플러그인 설치
 
 ```text
-/plugin install claude-plugin-merge-request-pipeline@claude-marketplace
+/plugin install claude-plugin-merge-request-pipeline@aa-srp-hub-claude-marketplace
 ```
 
 ## 카탈로그 검증 방법
