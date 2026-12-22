@@ -1,0 +1,51 @@
+name: Validate Claude Marketplace
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate .claude-plugin/marketplace.json
+        run: |
+          jq empty .claude-plugin/marketplace.json
+          python3 - <<'PY'
+          import json, re, sys
+
+          with open(".claude-plugin/marketplace.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          errors = []
+          if not data.get("name"):
+              errors.append("Missing top-level 'name'")
+          owner = data.get("owner")
+          if not isinstance(owner, dict) or not owner.get("name"):
+              errors.append("Missing 'owner.name'")
+          plugins = data.get("plugins")
+          if not isinstance(plugins, list) or not plugins:
+              errors.append("'plugins' must be a non-empty array")
+          else:
+              for idx, plugin in enumerate(plugins):
+                  name = plugin.get("name", "")
+                  if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", name):
+                      errors.append(f"plugins[{idx}].name invalid kebab-case: {name!r}")
+                  src = plugin.get("source")
+                  if not isinstance(src, dict) or src.get("source") != "github":
+                      errors.append(f"plugins[{idx}].source must use source='github'")
+                      continue
+                  repo = src.get("repo", "")
+                  if not repo.startswith("ai-agents-srp-hub/"):
+                      errors.append(f"plugins[{idx}].source.repo must belong to ai-agents-srp-hub: {repo!r}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"Validated {len(plugins)} Claude Code marketplace plugin(s).")
+          PY
