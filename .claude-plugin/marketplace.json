@@ -34,6 +34,32 @@
         "repo": "ai-agents-srp-hub/claude-plugin-merge-request-pipeline",
         "ref": "main"
       }
+    },
+    {
+      "name": "claude-plugin-docs-governance",
+      "description": "STD-DOC-001 표준 기반 프로젝트 문서(docs/)·통합 Wiki·이슈 거버넌스 SessionStart 가드레일 훅과 내용별 6개 전문 스킬 및 통합 오케스트레이터를 함께 제공하는 Anthropic Claude Code 플러그인입니다.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Park Jun-Hong",
+        "email": "parkjunhong77@gmail.com"
+      },
+      "repository": "https://github.com/ai-agents-srp-hub/claude-plugin-docs-governance",
+      "license": "Apache-2.0",
+      "category": "development",
+      "keywords": [
+        "docs-governance",
+        "documentation",
+        "wiki",
+        "adr",
+        "issues",
+        "audit",
+        "ssot"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "ai-agents-srp-hub/claude-plugin-docs-governance",
+        "ref": "main"
+      }
     }
   ]
 }
